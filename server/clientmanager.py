@@ -102,9 +102,20 @@ class ClientManager:
 	
 	def register_to_server(self):
 		
+		max_error = 10
+		error_count= 0
+			
 		while True:
-			self.register_to_server_on_demand()
-			time.sleep(ClientManager.REGISTER_SLEEP_TIME)
+			sleep_time = ClientManager.REGISTER_SLEEP_TIME
+			try:
+				self.register_to_server_on_demand()
+				error_count = 0
+			except:
+				error_count+=1
+				if error_count <= max_error:
+					sleep_time = 5
+				
+			time.sleep(sleep_time)
 
 	#def register_n4d_instance_to_server
 	
