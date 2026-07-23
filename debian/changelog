@@ -1,4 +1,4 @@
-n4d (0.1968.6) jammy; urgency=medium
+n4d (0.1968.7) jammy; urgency=medium
 
   * Trying to fix unable to resolve server in 
     clientmanager.register_to_server when booting up 
