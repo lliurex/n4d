@@ -93,6 +93,9 @@ class ClientManager:
 		except Exception as e:
 			self.dprint(e)
 			self.server_id=None
+			socket.setdefaulttimeout(None)
+			self.registering=False
+			return n4d.responses.build_failed_call_response(None,"Failed to reach server")
 		
 		socket.setdefaulttimeout(None)
 		self.registering=False
@@ -108,7 +111,9 @@ class ClientManager:
 		while True:
 			sleep_time = ClientManager.REGISTER_SLEEP_TIME
 			try:
-				self.register_to_server_on_demand()
+				ret=self.register_to_server_on_demand()
+				if ret["status"]!=0:
+					raise Exception("Failed to register to server")
 				error_count = 0
 			except:
 				error_count+=1
