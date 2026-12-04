@@ -139,7 +139,7 @@ class ClientManager:
 		# this way we ensure even if server n4d reboots, clients still have a valid id
 		
 		try:
-			ret=self.get_machine_id()["return"]
+			ret=self.get_machine_id()
 			if ret["status"]==0:
 				machine_id=ret["return"]
 			else:
