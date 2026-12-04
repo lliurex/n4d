@@ -467,9 +467,10 @@ class VariablesManager:
 		
 		cm=self.core.clients_manager
 		sent_ips=set()
+		
 		for client in cm.clients:
 			try:
-				#self.dprint("Notifying %s changes to %s..."%(variable_name,cm.clients[client]["ip"]))
+				self.dprint("Notifying %s changes to %s..."%(variable_name,cm.clients[client]["ip"]))
 				client_ip=cm.clients[client]["ip"]
 				sent_ips.add(client_ip)
 				self.send_server_changed(client_ip,variable_name,value)
@@ -482,6 +483,18 @@ class VariablesManager:
 		
 		context=ssl._create_unverified_context()
 		s = xmlrpc.client.ServerProxy('https://%s:9779'%ip,context=context,allow_none=True)
+		# instead of sending n4d.id , we send machine-id if possible
+		cm=self.core.clients_manager
+		
+		try:
+			ret=cm.get_machine_id()["return"]
+			if ret["status"]==0:
+				machine_id=ret["return"]
+			else:
+				machine_id=self.core.id
+		except:
+			machine_id=self.core.id
+		
 		s.server_changed(self.core.id,variable_name,value)
 		
 	#def send_server_changed

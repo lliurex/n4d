@@ -135,8 +135,19 @@ class ClientManager:
 		self.clients[machine_id]=client
 		self.save_clients_file()
 		#self.dprint("Client [%s] %s - %s registered"%(machine_id,mac,protected_ip))
+		# lets try to return machine-id as identification instead of core.id. 
+		# this way we ensure even if server n4d reboots, clients still have a valid id
 		
-		return n4d.responses.build_successful_call_response(self.core.id,"Client added")
+		try:
+			ret=self.get_machine_id()["return"]
+			if ret["status"]==0:
+				machine_id=ret["return"]
+			else:
+				machine_id=self.core.id
+		except:
+			machine_id=self.core.id
+		
+		return n4d.responses.build_successful_call_response(machine_id,"Client added")
 		
 	#def register_instance
 	
