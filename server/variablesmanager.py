@@ -467,10 +467,10 @@ class VariablesManager:
 		
 		cm=self.core.clients_manager
 		sent_ips=set()
-		
+		if len(cm.clients)>0:
+			self.dprint("Notifying %s changes to clients..."%(variable_name))
 		for client in cm.clients:
 			try:
-				self.dprint("Notifying %s changes to %s..."%(variable_name,cm.clients[client]["ip"]))
 				client_ip=cm.clients[client]["ip"]
 				sent_ips.add(client_ip)
 				self.send_server_changed(client_ip,variable_name,value)
