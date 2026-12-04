@@ -495,7 +495,7 @@ class VariablesManager:
 		except:
 			machine_id=self.core.id
 		
-		s.server_changed(self.core.id,variable_name,value)
+		s.server_changed(machine_id,variable_name,value)
 		
 	#def send_server_changed
 	
