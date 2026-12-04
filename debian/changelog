@@ -1,4 +1,4 @@
-n4d (0.1968.9) jammy; urgency=medium
+n4d (0.1968.10) jammy; urgency=medium
 
   * Using machine-id to identify server when notifying variable changes from
     server to clients 
