@@ -1,3 +1,10 @@
+n4d (1.3.7) noble; urgency=medium
+
+  * Trying to use machine-id as identificator when notifying variable changes
+    to clients 
+
+ -- Hector Garcia Huerta <hectorgh@gmail.com>  Fri, 04 Dec 2026 10:51:35 +0100
+
 n4d (1.3.6) noble; urgency=medium
 
   * Trying to fix unable to resolve server in 
