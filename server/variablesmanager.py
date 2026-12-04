@@ -487,7 +487,7 @@ class VariablesManager:
 		cm=self.core.clients_manager
 		
 		try:
-			ret=cm.get_machine_id()["return"]
+			ret=cm.get_machine_id()
 			if ret["status"]==0:
 				machine_id=ret["return"]
 			else:
