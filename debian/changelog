@@ -1,3 +1,10 @@
+n4d (0.1968.8) jammy; urgency=medium
+
+  * Using machine-id to identify server when notifying variable changes from
+    server to clients 
+
+ -- Hector Garcia Huerta <hectorgh@gmail.com>  Fri, 04 Dec 2026 10:57:23 +0100
+
 n4d (0.1968.7) jammy; urgency=medium
 
   * Trying to fix unable to resolve server in 
